@@ -36,7 +36,7 @@ public class RuletaRusa {
         System.out.println(ColoresANSI.CIAN + "--------------------------------" + ColoresANSI.RESET);
     }
 
-    // Escribe las opciones del turno
+    // Escribe las opciones del turno.
     public static void mostrarMenu(String jugadorElegido) {
         System.out.println(ColoresANSI.AMARILLO_BRILLANTE + "\n-----------------------" + ColoresANSI.RESET);
         System.out.println(ColoresANSI.NEGRITA + "TURNO DE: " + ColoresANSI.CIAN_BRILLANTE + jugadorElegido + ColoresANSI.RESET);
@@ -83,7 +83,7 @@ public class RuletaRusa {
                 + " decide pasar el turno." + ColoresANSI.RESET);
     }
 
-    // Elegimos objetivo
+    // Elegimos objetivo.
     public static int elegirObjetivo(String[] jugadores, int[] vidasJugadores) {
         int disparar = 0;
         boolean jugadorValido = false;
@@ -106,7 +106,7 @@ public class RuletaRusa {
         return disparar;
     }
 
-    // Ejecutamos la opción elegida
+    // Ejecutamos la opción elegida.
     public static void ejecutarOpcion(int accion1, int turnoActual, String[] jugadores, int[] vidasJugadores) {
         if (accion1 == 1) {
             tomarPistolaYDisparar(turnoActual, jugadores, vidasJugadores);
@@ -114,5 +114,39 @@ public class RuletaRusa {
             pasarTurno(jugadores[turnoActual]);
         }
     }
+
+    // Pasamos al siguiente jugador.
+    public static int avanzarTurno(int turnoActual, int totalJugadores) {
+        turnoActual++;
+        if (turnoActual >= totalJugadores) {
+            turnoActual = 0;
+        }
+        return turnoActual;
+    }
+
+    // Comprobamos que jugadores tienen 0 vidas.
+    public static int contarJugadoresVivos(int[] vidasJugadores) {
+        int jugadoresVivos = 0;
+        for (int i = 0; i < vidasJugadores.length; i++) {
+            if (vidasJugadores[i] > 0) {
+                jugadoresVivos++;
+            }
+        }
+        return jugadoresVivos;
+    }
+
+    // Mensaje de victoria.
+    public static void anunciarGanador(String[] jugadores, int[] vidasJugadores) {
+        String ultimoSuperviviente = "";
+        for (int i = 0; i < jugadores.length; i++) {
+            if (vidasJugadores[i] > 0) {
+                ultimoSuperviviente = jugadores[i];
+            }
+        }
+        System.out.println(ColoresANSI.VERDE_BRILLANTE + ColoresANSI.NEGRITA
+                + "\nEnhorabuena " + ultimoSuperviviente + " has sido el ultimo jugador con vida"
+                + ColoresANSI.RESET);
+    }
 }
+
 
