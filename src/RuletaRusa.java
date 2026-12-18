@@ -45,5 +45,74 @@ public class RuletaRusa {
         System.out.println("1---------- TOMAR PISTOLA Y TENTAR A LA SUERTE ----------");
         System.out.println("2---------- PASAR TURNO ----------");
     }
+
+    // Creamos la opcion 1.
+    public static void tomarPistolaYDisparar(int turnoActual, String[] jugadores, int[] vidasJugadores) {
+        String jugadorElegido = jugadores[turnoActual];
+        int disparar = elegirObjetivo(jugadores, vidasJugadores);
+
+        int aleatorioBala = random.nextInt(2);
+        boolean esBalaReal = (aleatorioBala == 1);
+
+        if (vidasJugadores[disparar] <= 0) {
+            System.out.println(ColoresANSI.ROJO
+                    + "\n ¡Este jugador ya está muerto! No puedes disparar a un cadaver. Pierdes el turno:\n"
+                    + ColoresANSI.RESET);
+        } else if (esBalaReal) {
+            System.out.println(ColoresANSI.AMARILLO + "\n¡" + jugadorElegido + " apunta a "
+                    + jugadores[disparar] + " y aprieta el gatillo!" + ColoresANSI.RESET);
+            vidasJugadores[disparar]--;
+            System.out.println(ColoresANSI.ROJO_BRILLANTE + ColoresANSI.NEGRITA + "¡BANG! ¡Era una bala de verdad! A "
+                    + jugadores[disparar] + " le quedan " + vidasJugadores[disparar] + " vidas." + ColoresANSI.RESET);
+
+            if (vidasJugadores[disparar] <= 0) {
+                System.out.println(ColoresANSI.ROJO + "¡" + jugadores[disparar]
+                        + " ha sido ELIMINADO de la partida!" + ColoresANSI.RESET);
+            }
+        } else {
+            System.out.println(ColoresANSI.AMARILLO + "\n¡" + jugadorElegido + " apunta a "
+                    + jugadores[disparar] + " y aprieta el gatillo!" + ColoresANSI.RESET);
+            System.out.println(ColoresANSI.VERDE_BRILLANTE + "¡CLICK! Era una bala de fogueo. "
+                    + jugadores[disparar] + " se salva por ahora." + ColoresANSI.RESET);
+        }
+    }
+
+    // Creamos la opcion 2.
+    public static void pasarTurno(String jugadorElegido) {
+        System.out.println(ColoresANSI.CIAN + "\n[ACCIÓN] " + jugadorElegido
+                + " decide pasar el turno." + ColoresANSI.RESET);
+    }
+
+    // Elegimos objetivo
+    public static int elegirObjetivo(String[] jugadores, int[] vidasJugadores) {
+        int disparar = 0;
+        boolean jugadorValido = false;
+
+        while (!jugadorValido) {
+            //System.out.println("\nIndica el número del jugador al que quieres disparar:");
+            for (int i = 0; i < jugadores.length; i++) {
+                String colorVida = (vidasJugadores[i] > 0) ? ColoresANSI.VERDE : ColoresANSI.ROJO;
+                System.out.println((i + 1) + ". " + jugadores[i] + colorVida + " [Vidas: " + vidasJugadores[i] + "]" + ColoresANSI.RESET);
+            }
+
+            disparar = LectorConsola.pedirEntero("\nIntroduce a quien quieres disparar: ", 1, jugadores.length) - 1;
+
+            if (disparar >= 0 && disparar <= jugadores.length - 1) {
+                jugadorValido = true;
+            }else {
+                System.out.println("Selecciona un jugador valido");
+            }
+        }
+        return disparar;
+    }
+
+    // Ejecutamos la opción elegida
+    public static void ejecutarOpcion(int accion1, int turnoActual, String[] jugadores, int[] vidasJugadores) {
+        if (accion1 == 1) {
+            tomarPistolaYDisparar(turnoActual, jugadores, vidasJugadores);
+        } else if (accion1 == 2) {
+            pasarTurno(jugadores[turnoActual]);
+        }
+    }
 }
 
