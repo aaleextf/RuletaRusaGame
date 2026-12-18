@@ -35,5 +35,15 @@ public class RuletaRusa {
         System.out.println(Arrays.toString(jugadores));
         System.out.println(ColoresANSI.CIAN + "--------------------------------" + ColoresANSI.RESET);
     }
+
+    // Escribe las opciones del turno
+    public static void mostrarMenu(String jugadorElegido) {
+        System.out.println(ColoresANSI.AMARILLO_BRILLANTE + "\n-----------------------" + ColoresANSI.RESET);
+        System.out.println(ColoresANSI.NEGRITA + "TURNO DE: " + ColoresANSI.CIAN_BRILLANTE + jugadorElegido + ColoresANSI.RESET);
+        System.out.println(ColoresANSI.AMARILLO_BRILLANTE + "-------------------------" + ColoresANSI.RESET);
+        System.out.println("¿Qué opción eliges?: ");
+        System.out.println("1---------- TOMAR PISTOLA Y TENTAR A LA SUERTE ----------");
+        System.out.println("2---------- PASAR TURNO ----------");
+    }
 }
 
