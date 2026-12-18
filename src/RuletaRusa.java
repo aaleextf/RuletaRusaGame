@@ -18,4 +18,14 @@ public class RuletaRusa {
         System.out.println("|                        RULETA RUSA                       |");
         System.out.println("============================================================" + ColoresANSI.RESET);
     }
+
+    // Pedimos nombre de jugadores.
+    public static void pedirNombresJugadores(String[] jugadores) {
+        for (int i = 0; i < jugadores.length; i++) {
+            System.out.println(ColoresANSI.CIAN + "----------------------------------------------" + ColoresANSI.RESET);
+            jugadores[i] = LectorConsola.pedirTextoNoVacio("Introduce el nombre del jugador " + (i + 1) + ": ");
+            System.out.println(ColoresANSI.CIAN + "----------------------------------------------" + ColoresANSI.RESET);
+        }
+    }
 }
+
