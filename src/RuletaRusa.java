@@ -10,8 +10,54 @@ import util.ColoresANSI;
 import util.LectorConsola;
 
 public class RuletaRusa {
+    
+    //Declaramos constantes
+    private static final int TOTALVIDAS = 3;
+    private static final Random random = new Random();
 
-// Mostramos el título.
+    //Juntamos todos los métodos para que el juego ejecute correctamente.
+    public static void main(String[] args) {
+        mostrarTitulo();
+
+        System.out.println(ColoresANSI.CIAN + "------------------------------------------------------------" + ColoresANSI.RESET);
+        int totalJugadores = LectorConsola.pedirEntero(
+                "Bienvenido, ¿cuántos jugadores vais a participar? (De 2 a 4): ", 2, 4);
+        System.out.println(ColoresANSI.CIAN + "------------------------------------------------------------" + ColoresANSI.RESET);
+
+        // Creamos los arrays de jugadores y sus respectivas vidas.
+        String[] jugadores = new String[totalJugadores];
+        int[] vidasJugadores = new int[totalJugadores];
+        Arrays.fill(vidasJugadores, TOTALVIDAS);
+
+        pedirNombresJugadores(jugadores);
+        mostrarListaJugadores(jugadores);
+
+        // Random selecciona un jugador inicial y lo guarda en turnoActual.
+        int turnoActual = random.nextInt(jugadores.length);
+
+        boolean partidaActiva = true;
+        while (partidaActiva) {
+            if (vidasJugadores[turnoActual] <= 0) {
+                System.out.println(ColoresANSI.ROJO + "\n " + jugadores[turnoActual]
+                        + " está muerto y no puede jugar. Se salta su turno." + ColoresANSI.RESET);
+            } else {
+                mostrarMenu(jugadores[turnoActual]);
+                int accion1 = LectorConsola.pedirEntero("Elige una opción (1 o 2):", 1, 2);
+                ejecutarOpcion(accion1, turnoActual, jugadores, vidasJugadores);
+            }
+
+            turnoActual = avanzarTurno(turnoActual, jugadores.length);
+
+            if (contarJugadoresVivos(vidasJugadores) <= 1) {
+                partidaActiva = false;
+                anunciarGanador(jugadores, vidasJugadores);
+            }
+        }
+
+        LectorConsola.cerrar();
+    }
+
+    // Mostramos el título.
     public static void mostrarTitulo() {
         System.out.println(ColoresANSI.ROJO_BRILLANTE + ColoresANSI.NEGRITA);
         System.out.println("============================================================");
