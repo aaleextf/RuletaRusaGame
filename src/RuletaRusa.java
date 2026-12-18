@@ -27,5 +27,13 @@ public class RuletaRusa {
             System.out.println(ColoresANSI.CIAN + "----------------------------------------------" + ColoresANSI.RESET);
         }
     }
+
+    // Imprime los jugadores que van a participar en la partida.
+    public static void mostrarListaJugadores(String[] jugadores) {
+        System.out.println(ColoresANSI.CIAN + "--------------------------------" + ColoresANSI.RESET);
+        System.out.println(ColoresANSI.NEGRITA + "\n----- LISTA DE JUGADORES -----" + ColoresANSI.RESET);
+        System.out.println(Arrays.toString(jugadores));
+        System.out.println(ColoresANSI.CIAN + "--------------------------------" + ColoresANSI.RESET);
+    }
 }
 
